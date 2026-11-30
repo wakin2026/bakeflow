@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Console Colors from Baking Automation (Copy) SVGs -->
+    <color name="console_bg">#F7F7F7</color>
+    <color name="console_white">#FFFFFF</color>
+    <color name="console_card_header">#EFEFEF</color>
+    <color name="console_inner_card">#FAFAFA</color>
+    <color name="console_border">#CCCCCC</color>
+    <color name="console_border_dark">#999999</color>
+
+    <!-- Industrial Blue Palette -->
+    <color name="blue_primary">#3676A8</color>
+    <color name="blue_dark">#1F4E78</color>
+    <color name="blue_navy">#1F496B</color>
+    <color name="blue_hero_bg">#EEF3F7</color>
+    <color name="blue_hero_border">#8EAEC7</color>
+
+    <!-- Typography -->
+    <color name="text_dark">#222222</color>
+    <color name="text_title">#1F4E78</color>
+    <color name="text_body">#333333</color>
+    <color name="text_muted">#555555</color>
+    <color name="text_subtle">#666666</color>
+
+    <!-- Status Colors -->
+    <color name="status_green">#174724</color>
+    <color name="status_green_light">#51AB69</color>
+    <color name="step_done_bg">#EAF4ED</color>
+    <color name="step_done_border">#66AB78</color>
+
+    <!-- Warning / Paused (Door Open) -->
+    <color name="warning_yellow_bg">#FFF9E6</color>
+    <color name="warning_yellow_border">#D4AF37</color>
+    <color name="warning_yellow_text">#5C4500</color>
+
+    <!-- Emergency / Overheat -->
+    <color name="alert_red_bg">#FCEBEB</color>
+    <color name="alert_red_border">#C42B2B</color>
+    <color name="alert_red_dark">#A31515</color>
+</resources>

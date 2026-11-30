@@ -1,0 +1,1753 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/console_bg">
+
+    <!-- 1. TOP WHITE HEADER BANNER -->
+    <LinearLayout
+        android:id="@+id/headerBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/console_white"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="32dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:letterSpacing="0.03"
+                android:text="BAKING AUTOMATION"
+                android:textColor="@color/text_title"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="sans-serif"
+                android:text="Moore Machine Controller with Sensor-Driven Fault Handling"
+                android:textColor="@color/text_muted"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <!-- Right: Baking Mode Pill Box -->
+        <LinearLayout
+            android:id="@+id/containerBakingMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_console_box"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingTop="9dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="9dp">
+
+            <TextView
+                android:id="@+id/tvBakingMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:letterSpacing="0.04"
+                android:text="BAKING MODE: AUTO"
+                android:textColor="@color/text_title"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 2. BLUE NAVIGATION RIBBON (TAB BAR) -->
+    <LinearLayout
+        android:id="@+id/topRibbon"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:background="@color/blue_primary"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerBanner">
+
+        <!-- Tab 1: Controller Console -->
+        <LinearLayout
+            android:id="@+id/tabConsole"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@color/blue_navy"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp">
+
+            <TextView
+                android:id="@+id/tvTabConsoleText"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:text="Controller Console"
+                android:textColor="@color/console_white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <View
+                android:id="@+id/tabConsoleIndicator"
+                android:layout_width="match_parent"
+                android:layout_height="3.5dp"
+                android:background="@color/console_white" />
+        </LinearLayout>
+
+        <!-- Tab 2: Step Logic -->
+        <LinearLayout
+            android:id="@+id/tabStepLogic"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp">
+
+            <TextView
+                android:id="@+id/tvTabStepLogicText"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:text="Step Logic"
+                android:textColor="#D8E8F5"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <View
+                android:id="@+id/tabStepLogicIndicator"
+                android:layout_width="match_parent"
+                android:layout_height="3.5dp"
+                android:background="@android:color/transparent" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 3. STANDALONE SECTION TITLE (Above Left Panel) -->
+    <TextView
+        android:id="@+id/tvMonitorTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="14dp"
+        android:fontFamily="sans-serif"
+        android:text="Oven Control &amp; Status Monitor"
+        android:textColor="@color/text_dark"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topRibbon" />
+
+    <!-- 4. BOTTOM ANCHORED PANEL: BAKING STEPS -->
+    <LinearLayout
+        android:id="@+id/cardBakingSteps"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_console_panel"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="7dp"
+            android:fontFamily="sans-serif"
+            android:letterSpacing="0.04"
+            android:text="BAKING STEPS"
+            android:textColor="@color/text_title"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <!-- 8 Horizontal Step Boxes -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Step 1: READY -->
+            <LinearLayout
+                android:id="@+id/cardStep1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_card_active"
+                android:orientation="vertical"
+                android:paddingStart="7dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStep1Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:text="1. READY"
+                    android:textColor="@color/console_white"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep1Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif"
+                    android:text="ACTIVE"
+                    android:textColor="#D8E8F5"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Step 2: WARM UP -->
+            <LinearLayout
+                android:id="@+id/cardStep2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_card_inactive"
+                android:orientation="vertical"
+                android:paddingStart="7dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStep2Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:text="2. WARM UP"
+                    android:textColor="@color/text_body"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep2Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Pending"
+                    android:textColor="@color/text_subtle"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Step 3: MIX -->
+            <LinearLayout
+                android:id="@+id/cardStep3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_card_inactive"
+                android:orientation="vertical"
+                android:paddingStart="7dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStep3Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:text="3. MIX"
+                    android:textColor="@color/text_body"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep3Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Pending"
+                    android:textColor="@color/text_subtle"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Step 4: KNEAD -->
+            <LinearLayout
+                android:id="@+id/cardStep4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_card_inactive"
+                android:orientation="vertical"
+                android:paddingStart="7dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStep4Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:text="4. KNEAD"
+                    android:textColor="@color/text_body"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep4Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Pending"
+                    android:textColor="@color/text_subtle"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Step 5: LET RISE -->
+            <LinearLayout
+                android:id="@+id/cardStep5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_card_inactive"
+                android:orientation="vertical"
+                android:paddingStart="7dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStep5Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:text="5. LET RISE"
+                    android:textColor="@color/text_body"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep5Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Pending"
+                    android:textColor="@color/text_subtle"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Step 6: BAKE -->
+            <LinearLayout
+                android:id="@+id/cardStep6"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_card_inactive"
+                android:orientation="vertical"
+                android:paddingStart="7dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStep6Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:text="6. BAKE"
+                    android:textColor="@color/text_body"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep6Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Pending"
+                    android:textColor="@color/text_subtle"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Step 7: COOL -->
+            <LinearLayout
+                android:id="@+id/cardStep7"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_card_inactive"
+                android:orientation="vertical"
+                android:paddingStart="7dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStep7Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:text="7. COOL"
+                    android:textColor="@color/text_body"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep7Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Pending"
+                    android:textColor="@color/text_subtle"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Step 8: DONE -->
+            <LinearLayout
+                android:id="@+id/cardStep8"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_card_inactive"
+                android:orientation="vertical"
+                android:paddingStart="7dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStep8Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:text="8. DONE"
+                    android:textColor="@color/text_body"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep8Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Pending"
+                    android:textColor="@color/text_subtle"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 5. MAIN MIDDLE CONTENT -->
+    <FrameLayout
+        android:id="@+id/layoutMainMiddle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintBottom_toTopOf="@id/cardBakingSteps"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvMonitorTitle">
+
+        <!-- TAB 1: CONTROLLER CONSOLE -->
+        <LinearLayout
+            android:id="@+id/layoutConsoleTab"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <!-- LEFT PANEL: Status Monitor -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="14dp"
+                android:layout_weight="1.45"
+                android:background="@drawable/bg_console_panel"
+                android:orientation="vertical">
+
+                <!-- Gray Header Strip: CURRENT STEP / STEP 1 OF 8 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:background="@color/console_card_header"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <TextView
+                        android:id="@+id/tvHeroSubHeader"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif"
+                        android:letterSpacing="0.04"
+                        android:text="CURRENT STEP"
+                        android:textColor="@color/text_title"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvHeroStepBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:letterSpacing="0.04"
+                        android:text="STEP 1 OF 8"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/console_border" />
+
+                <!-- Inner Left Panel Area -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="13dp">
+
+                    <!-- HERO STEP BOX -->
+                    <LinearLayout
+                        android:id="@+id/boxCurrentStepHero"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1.15"
+                        android:background="@drawable/bg_console_hero_blue"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/tvHeroStepName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.03"
+                            android:text="READY"
+                            android:textColor="@color/blue_dark"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvHeroStepDescription"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:fontFamily="sans-serif"
+                            android:text="Machine is ready. Press Start to begin."
+                            android:textColor="@color/text_body"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+
+                    <!-- 3 METRIC BOXES ROW -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="9dp"
+                        android:layout_weight="1.0"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <!-- Box 1: STEP TIMER -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="7dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_console_box"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical"
+                            android:paddingStart="11dp"
+                            android:paddingEnd="11dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:letterSpacing="0.03"
+                                android:text="STEP TIMER"
+                                android:textColor="@color/text_subtle"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvStepTimerValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:fontFamily="sans-serif"
+                                android:gravity="center_vertical"
+                                android:text="00:00"
+                                android:textColor="@color/text_dark"
+                                android:textSize="22sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvStepTimerSub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="No active Countdown"
+                                android:textColor="@color/text_subtle"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <!-- Box 2: CHAMBER TEMP -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="7dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_console_box"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical"
+                            android:paddingStart="11dp"
+                            android:paddingEnd="11dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:letterSpacing="0.03"
+                                android:text="CHAMBER TEMP"
+                                android:textColor="@color/text_subtle"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvChamberTempValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:fontFamily="sans-serif"
+                                android:gravity="center_vertical"
+                                android:text="22°C"
+                                android:textColor="@color/text_dark"
+                                android:textSize="22sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvChamberTempSub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="Room temperature"
+                                android:textColor="@color/text_subtle"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <!-- Box 3: DOOR SENSOR -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_console_box"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical"
+                            android:paddingStart="11dp"
+                            android:paddingEnd="11dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:letterSpacing="0.03"
+                                android:text="DOOR SENSOR"
+                                android:textColor="@color/text_subtle"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvDoorSensorValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:fontFamily="sans-serif"
+                                android:gravity="center_vertical"
+                                android:text="CLOSED"
+                                android:textColor="@color/status_green"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvDoorSensorSub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="[OK]"
+                                android:textColor="@color/status_green"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- EQUIPMENT STATUS HEADER -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="9dp"
+                        android:layout_marginBottom="5dp"
+                        android:fontFamily="sans-serif"
+                        android:letterSpacing="0.04"
+                        android:text="EQUIPMENT STATUS"
+                        android:textColor="@color/text_dark"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <!-- 2 ROWS x 3 COLUMNS OF ACTUATOR BOXES -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.85"
+                        android:orientation="vertical">
+
+                        <!-- Row 1: Heater | Mixer | Gentle Heat -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginBottom="5dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal">
+
+                            <!-- Heater Box -->
+                            <LinearLayout
+                                android:id="@+id/actuatorHeater"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginEnd="5dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_actuator_off"
+                                android:gravity="center_vertical"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp">
+
+                                <TextView
+                                    android:id="@+id/tvLabelHeater"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Heater:"
+                                    android:textColor="@color/text_body"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvStatusHeater"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif"
+                                    android:text="OFF"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <!-- Mixer Box -->
+                            <LinearLayout
+                                android:id="@+id/actuatorMixer"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginEnd="5dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_actuator_off"
+                                android:gravity="center_vertical"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp">
+
+                                <TextView
+                                    android:id="@+id/tvLabelMixer"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Mixer:"
+                                    android:textColor="@color/text_body"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvStatusMixer"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif"
+                                    android:text="OFF"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <!-- Gentle Heat Box -->
+                            <LinearLayout
+                                android:id="@+id/actuatorWarmer"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_actuator_off"
+                                android:gravity="center_vertical"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp">
+
+                                <TextView
+                                    android:id="@+id/tvLabelWarmer"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Gentle Heat:"
+                                    android:textColor="@color/text_body"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvStatusWarmer"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif"
+                                    android:text="OFF"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Row 2: Cooling Fan | Chime | Alarm -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal">
+
+                            <!-- Cooling Fan Box -->
+                            <LinearLayout
+                                android:id="@+id/actuatorFan"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginEnd="5dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_actuator_off"
+                                android:gravity="center_vertical"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp">
+
+                                <TextView
+                                    android:id="@+id/tvLabelFan"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Cooling Fan:"
+                                    android:textColor="@color/text_body"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvStatusFan"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif"
+                                    android:text="OFF"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <!-- Chime Box -->
+                            <LinearLayout
+                                android:id="@+id/actuatorBuzzer"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginEnd="5dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_actuator_off"
+                                android:gravity="center_vertical"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp">
+
+                                <TextView
+                                    android:id="@+id/tvLabelBuzzer"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Chime:"
+                                    android:textColor="@color/text_body"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvStatusBuzzer"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif"
+                                    android:text="OFF"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <!-- Alarm Box -->
+                            <LinearLayout
+                                android:id="@+id/actuatorAlarm"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_actuator_off"
+                                android:gravity="center_vertical"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp">
+
+                                <TextView
+                                    android:id="@+id/tvLabelAlarm"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Alarm:"
+                                    android:textColor="@color/text_body"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvStatusAlarm"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif"
+                                    android:text="OFF"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- RIGHT PANEL: Safety Check & Controls -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.0"
+                android:background="@drawable/bg_console_panel"
+                android:orientation="vertical">
+
+                <!-- Header Strip: SAFETY CHECK AND CONTROLS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:background="@color/console_card_header"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:letterSpacing="0.04"
+                        android:text="SAFETY CHECK AND CONTROLS"
+                        android:textColor="@color/text_title"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/console_border" />
+
+                <!-- Inner Content Container -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <!-- SUB-VIEW 1: READY STATE -->
+                    <LinearLayout
+                        android:id="@+id/rightControlsReady"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:fontFamily="sans-serif"
+                            android:text="Pre-start safety check:"
+                            android:textColor="@color/text_muted"
+                            android:textSize="12.5sp" />
+
+                        <!-- Check 1: Door Closed -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_console_box"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="[OK]"
+                                android:textColor="@color/status_green"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="sans-serif"
+                                android:text="Door Closed"
+                                android:textColor="@color/text_body"
+                                android:textSize="13.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Check 2: No Safety Alerts -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_white"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="[OK]"
+                                android:textColor="@color/status_green"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="sans-serif"
+                                android:text="No Safety Alerts"
+                                android:textColor="@color/text_body"
+                                android:textSize="13.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Check 3: All Equipment Off -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_console_box"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="[OK]"
+                                android:textColor="@color/status_green"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="sans-serif"
+                                android:text="All Equipment Off"
+                                android:textColor="@color/text_body"
+                                android:textSize="13.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginHorizontal="2dp"
+                            android:layout_marginBottom="7dp"
+                            android:background="@color/console_border" />
+
+                        <!-- START BUTTON -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStartBaking"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:backgroundTint="@color/blue_primary"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.04"
+                            android:text="START BAKING CYCLE »"
+                            android:textAllCaps="true"
+                            android:textColor="@color/console_white"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="sans-serif"
+                            android:text="Next step: Warm Up"
+                            android:textColor="@color/text_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- SUB-VIEW 2: ACTIVE BAKING STAGES CONTROLS -->
+                    <LinearLayout
+                        android:id="@+id/rightControlsActive"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:fontFamily="sans-serif"
+                            android:text="Click to test machine response:"
+                            android:textColor="@color/text_muted"
+                            android:textSize="12.5sp" />
+
+                        <!-- Advance Sensor Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAdvanceSensor"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/console_white"
+                            android:fontFamily="sans-serif"
+                            android:text="Temp Reached"
+                            android:insetLeft="0dp"
+                            android:insetRight="0dp"
+                            android:gravity="center_vertical|start"
+                            android:textAllCaps="false"
+                            android:textColor="@color/text_body"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/console_border"
+                            app:strokeWidth="1.8dp"
+                            tools:text="Temp Reached" />
+
+                        <!-- Open Door Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnOpenDoor"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/warning_yellow_bg"
+                            android:fontFamily="sans-serif"
+                            android:text="Open Door"
+                            android:insetLeft="0dp"
+                            android:insetRight="0dp"
+                            android:gravity="center_vertical|start"
+                            android:textAllCaps="false"
+                            android:textColor="@color/warning_yellow_text"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/warning_yellow_border"
+                            app:strokeWidth="1.8dp" />
+
+                        <!-- Trigger Overheat Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTriggerOverheat"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/alert_red_bg"
+                            android:fontFamily="sans-serif"
+                            android:text="Trigger Overheat"
+                            android:insetLeft="0dp"
+                            android:insetRight="0dp"
+                            android:gravity="center_vertical|start"
+                            android:textAllCaps="false"
+                            android:textColor="@color/alert_red_dark"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/alert_red_border"
+                            app:strokeWidth="1.8dp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginHorizontal="2dp"
+                            android:layout_marginBottom="7dp"
+                            android:background="@color/console_border" />
+
+                        <!-- STOP Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStopBaking"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/console_white"
+                            android:fontFamily="sans-serif"
+                            android:text="STOP"
+                            android:textAllCaps="true"
+                            android:textColor="@color/text_body"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/console_border"
+                            app:strokeWidth="1.8dp" />
+                    </LinearLayout>
+
+                    <!-- SUB-VIEW 3: DOOR OPEN PAUSED -->
+                    <LinearLayout
+                        android:id="@+id/rightControlsDoorOpen"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!-- Yellow Alert Box -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:background="@drawable/bg_console_hero_yellow"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:lineSpacingExtra="3dp"
+                                android:text="All actuators turned OFF immediately.\nBake resumes when the door closes."
+                                android:textColor="@color/warning_yellow_text"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Mandatory Recovery Procedure section (outside yellow box) -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.03"
+                            android:text="MANDATORY RECOVERY PROCEDURE:"
+                            android:textColor="@color/text_title"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvDoorOpenProcedure"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:fontFamily="sans-serif"
+                            android:lineSpacingExtra="4dp"
+                            android:textColor="@color/text_body"
+                            android:textSize="14sp"
+                            tools:text="1. Close the oven door (door_close) to resume\n    Bake where it paused.\n2. Or press STOP to cancel the cycle and return\n    to Step 1 (Ready)." />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <!-- Close Door Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCloseDoor"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="10dp"
+                            android:backgroundTint="@color/warning_yellow_bg"
+                            android:fontFamily="sans-serif"
+                            android:text="CLOSE DOOR"
+                            android:textAllCaps="true"
+                            android:textColor="@color/warning_yellow_text"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/warning_yellow_border"
+                            app:strokeWidth="1.8dp" />
+
+                        <!-- Stop Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStopFromDoor"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:backgroundTint="@color/console_white"
+                            android:fontFamily="sans-serif"
+                            android:text="STOP"
+                            android:textAllCaps="true"
+                            android:textColor="@color/text_body"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/console_border"
+                            app:strokeWidth="1.8dp" />
+                    </LinearLayout>
+
+                    <!-- SUB-VIEW 3B: DOOR CLOSED PAUSED -->
+                    <LinearLayout
+                        android:id="@+id/rightControlsDoorClosed"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!-- Yellow Alert Box -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:background="@drawable/bg_console_hero_yellow"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:id="@+id/tvDoorClosedAlert"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:lineSpacingExtra="3dp"
+                                android:text="Door closed. Bake resumes from 02:14 with the heater on."
+                                android:textColor="@color/warning_yellow_text"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Mandatory Recovery Procedure section (outside yellow box) -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.03"
+                            android:text="MANDATORY RECOVERY PROCEDURE:"
+                            android:textColor="@color/text_title"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvDoorClosedProcedure"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:fontFamily="sans-serif"
+                            android:lineSpacingExtra="4dp"
+                            android:textColor="@color/text_body"
+                            android:textSize="14sp"
+                            tools:text="1. Door closed (door_close): Bake resumes automatically.\n2. Press STOP at any time to cancel and return to Step 1 (Ready)." />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <!-- Door Closed Button (Disabled) -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDoorClosedIndicator"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="10dp"
+                            android:backgroundTint="#F3F4F6"
+                            android:enabled="false"
+                            android:fontFamily="sans-serif"
+                            android:text="DOOR CLOSED"
+                            android:textAllCaps="true"
+                            android:textColor="#9CA3AF"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="#E5E7EB"
+                            app:strokeWidth="1.8dp" />
+
+                        <!-- Resume Bake Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnResumeBake"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="10dp"
+                            android:backgroundTint="@color/blue_dark"
+                            android:fontFamily="sans-serif"
+                            android:text="RESUME BAKE"
+                            android:textAllCaps="true"
+                            android:textColor="@color/console_white"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/blue_dark"
+                            app:strokeWidth="1.8dp" />
+
+                        <!-- Stop Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStopFromDoorClosed"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:backgroundTint="@color/console_white"
+                            android:fontFamily="sans-serif"
+                            android:text="STOP"
+                            android:textAllCaps="true"
+                            android:textColor="@color/text_body"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/console_border"
+                            app:strokeWidth="1.8dp" />
+                    </LinearLayout>
+
+                    <!-- SUB-VIEW 4: OVERHEAT EMERGENCY CONTROLS -->
+                    <LinearLayout
+                        android:id="@+id/rightControlsOverheat"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!-- Red Alert Box -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:background="@drawable/bg_console_hero_red"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="CRITICAL THERMAL FAULT:"
+                                android:textColor="@color/alert_red_dark"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:lineSpacingExtra="2dp"
+                                android:text="Heat off. Alarm on. Reset unlocks below 50°C (temp_safe)."
+                                android:textColor="@color/alert_red_dark"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.03"
+                            android:text="FAULT RECOVERY STEPS:"
+                            android:textColor="@color/text_title"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:fontFamily="sans-serif"
+                            android:lineSpacingExtra="4dp"
+                            android:text="1. Wait while the oven cools; the heater stays off.\n2. Below 50°C, temp_safe unlocks RESET.\n3. Press RESET to return to Step 1 (Ready)."
+                            android:textColor="@color/text_body"
+                            android:textSize="14sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <!-- Simulate Cool Down Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSimulateCoolDown"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginBottom="8dp"
+                            android:backgroundTint="@color/alert_red_bg"
+                            android:fontFamily="sans-serif"
+                            android:text="SIMULATE COOL DOWN (CURRENT: 265°C)"
+                            android:textAllCaps="true"
+                            android:textColor="@color/alert_red_dark"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/alert_red_border"
+                            app:strokeWidth="1.8dp" />
+
+                        <!-- Reset Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnResetEmergency"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:backgroundTint="@color/console_white"
+                            android:fontFamily="sans-serif"
+                            android:text="RESET (LOCKED UNTIL &lt; 50°C)"
+                            android:textAllCaps="true"
+                            android:textColor="@color/text_body"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="4dp"
+                            app:strokeColor="@color/console_border"
+                            app:strokeWidth="1.8dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- TAB 2: STEP LOGIC VIEW -->
+        <LinearLayout
+            android:id="@+id/layoutStepLogicTab"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <!-- Left: 8 STEP BAKING PROCESS TABLE -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="14dp"
+                android:layout_weight="1.6"
+                android:background="@drawable/bg_console_panel"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:background="@color/console_card_header"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="8 STEP BAKING PROCESS"
+                        android:textColor="@color/text_title"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/console_border" />
+
+                <!-- Table Header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:background="#F5F5F5"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:layout_width="45dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="Step"
+                        android:textColor="@color/text_subtle"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="90dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="Step Name"
+                        android:textColor="@color/text_subtle"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif"
+                        android:text="Transition Condition"
+                        android:textColor="@color/text_subtle"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="Active Equipment"
+                        android:textColor="@color/text_subtle"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/console_border" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fillViewport="true">
+
+                    <LinearLayout
+                        android:id="@+id/stepLogicRows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10dp" />
+                </ScrollView>
+            </LinearLayout>
+
+            <!-- Right: SAFETY AND SYSTEM RULES -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.0"
+                android:background="@drawable/bg_console_panel"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:background="@color/console_card_header"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="SAFETY AND SYSTEM RULES"
+                        android:textColor="@color/text_title"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/console_border" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fillViewport="true">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:lineSpacingExtra="6dp"
+                        android:padding="16dp"
+                        android:text="1. Step-Based Equipment:\nEach step turns on only the specific parts needed for that stage (e.g., Heater during Bake, Mixer during Knead).\n\n2. One Input at a Time:\nThe controller reads one input at a time. An input with no transition in the current step is ignored.\n\n3. Faults Only During Bake:\nOpening the door pauses Bake with all equipment off; closing it resumes Bake. Overheating triggers Emergency; Reset unlocks only once the oven cools below 50°C (temp_safe)."
+                        android:textColor="@color/text_body"
+                        android:textSize="12sp" />
+                </ScrollView>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
