@@ -31,6 +31,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvHeaderTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
@@ -41,6 +42,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvHeaderSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
@@ -197,10 +199,19 @@
             android:textSize="11.5sp"
             android:textStyle="bold" />
 
-        <!-- 8 Horizontal Step Boxes -->
-        <LinearLayout
+        <!-- 8 horizontally scrollable step cards -->
+        <HorizontalScrollView
+            android:id="@+id/stepsScrollView"
             android:layout_width="match_parent"
             android:layout_height="52dp"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:overScrollMode="never">
+
+        <LinearLayout
+            android:id="@+id/stepCardsRow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -500,6 +511,7 @@
             </LinearLayout>
 
         </LinearLayout>
+        </HorizontalScrollView>
     </LinearLayout>
 
     <!-- 5. MAIN MIDDLE CONTENT -->
@@ -527,6 +539,7 @@
 
             <!-- LEFT PANEL: Status Monitor -->
             <LinearLayout
+                android:id="@+id/statusMonitorPanel"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_marginEnd="14dp"
@@ -575,10 +588,11 @@
 
                 <!-- Inner Left Panel Area -->
                 <LinearLayout
+                    android:id="@+id/statusMonitorContent"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:padding="13dp">
+                    android:padding="9dp">
 
                     <!-- HERO STEP BOX -->
                     <LinearLayout
@@ -589,10 +603,10 @@
                         android:background="@drawable/bg_console_hero_blue"
                         android:gravity="center_vertical"
                         android:orientation="vertical"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
-                        android:paddingTop="10dp"
-                        android:paddingBottom="10dp">
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="7dp"
+                        android:paddingBottom="7dp">
 
                         <TextView
                             android:id="@+id/tvHeroStepName"
@@ -620,7 +634,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="0dp"
-                        android:layout_marginTop="9dp"
+                        android:layout_marginTop="6dp"
                         android:layout_weight="1.0"
                         android:baselineAligned="false"
                         android:orientation="horizontal">
@@ -629,19 +643,20 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
-                            android:layout_marginEnd="7dp"
+                            android:layout_marginEnd="4dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_console_box"
-                            android:gravity="center_vertical"
+                            android:gravity="top"
                             android:orientation="vertical"
-                            android:paddingStart="11dp"
-                            android:paddingEnd="11dp"
-                            android:paddingTop="6dp"
-                            android:paddingBottom="6dp">
+                            android:paddingStart="7dp"
+                            android:paddingEnd="7dp"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp">
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:layout_height="16dp"
+                                android:gravity="top|start"
                                 android:fontFamily="sans-serif"
                                 android:letterSpacing="0.03"
                                 android:text="STEP TIMER"
@@ -651,11 +666,11 @@
 
                             <TextView
                                 android:id="@+id/tvStepTimerValue"
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="0dp"
                                 android:layout_weight="1"
                                 android:fontFamily="sans-serif"
-                                android:gravity="center_vertical"
+                                android:gravity="center_vertical|start"
                                 android:text="00:00"
                                 android:textColor="@color/text_dark"
                                 android:textSize="22sp"
@@ -663,8 +678,10 @@
 
                             <TextView
                                 android:id="@+id/tvStepTimerSub"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:gravity="bottom|start"
+                                android:layout_height="32dp"
+                                android:maxLines="2"
                                 android:fontFamily="sans-serif"
                                 android:text="No active Countdown"
                                 android:textColor="@color/text_subtle"
@@ -675,19 +692,20 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
-                            android:layout_marginEnd="7dp"
+                            android:layout_marginEnd="4dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_console_box"
-                            android:gravity="center_vertical"
+                            android:gravity="top"
                             android:orientation="vertical"
-                            android:paddingStart="11dp"
-                            android:paddingEnd="11dp"
-                            android:paddingTop="6dp"
-                            android:paddingBottom="6dp">
+                            android:paddingStart="7dp"
+                            android:paddingEnd="7dp"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp">
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:layout_height="16dp"
+                                android:gravity="top|start"
                                 android:fontFamily="sans-serif"
                                 android:letterSpacing="0.03"
                                 android:text="CHAMBER TEMP"
@@ -697,11 +715,11 @@
 
                             <TextView
                                 android:id="@+id/tvChamberTempValue"
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="0dp"
                                 android:layout_weight="1"
                                 android:fontFamily="sans-serif"
-                                android:gravity="center_vertical"
+                                android:gravity="center_vertical|start"
                                 android:text="22°C"
                                 android:textColor="@color/text_dark"
                                 android:textSize="22sp"
@@ -709,8 +727,10 @@
 
                             <TextView
                                 android:id="@+id/tvChamberTempSub"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:gravity="bottom|start"
+                                android:layout_height="32dp"
+                                android:maxLines="2"
                                 android:fontFamily="sans-serif"
                                 android:text="Room temperature"
                                 android:textColor="@color/text_subtle"
@@ -723,16 +743,17 @@
                             android:layout_height="match_parent"
                             android:layout_weight="1"
                             android:background="@drawable/bg_console_box"
-                            android:gravity="center_vertical"
+                            android:gravity="top"
                             android:orientation="vertical"
-                            android:paddingStart="11dp"
-                            android:paddingEnd="11dp"
-                            android:paddingTop="6dp"
-                            android:paddingBottom="6dp">
+                            android:paddingStart="7dp"
+                            android:paddingEnd="7dp"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp">
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:layout_height="16dp"
+                                android:gravity="top|start"
                                 android:fontFamily="sans-serif"
                                 android:letterSpacing="0.03"
                                 android:text="DOOR SENSOR"
@@ -742,25 +763,28 @@
 
                             <TextView
                                 android:id="@+id/tvDoorSensorValue"
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="0dp"
                                 android:layout_weight="1"
                                 android:fontFamily="sans-serif"
-                                android:gravity="center_vertical"
+                                android:gravity="center_vertical|start"
                                 android:text="CLOSED"
                                 android:textColor="@color/status_green"
-                                android:textSize="18sp"
+                                android:textSize="24sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/tvDoorSensorSub"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:gravity="bottom|start"
+                                android:layout_height="32dp"
+                                android:maxLines="2"
                                 android:fontFamily="sans-serif"
                                 android:text="[OK]"
                                 android:textColor="@color/status_green"
                                 android:textSize="10sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                android:visibility="invisible" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -768,8 +792,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="9dp"
-                        android:layout_marginBottom="5dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="3dp"
                         android:fontFamily="sans-serif"
                         android:letterSpacing="0.04"
                         android:text="EQUIPMENT STATUS"
@@ -797,12 +821,12 @@
                                 android:id="@+id/actuatorHeater"
                                 android:layout_width="0dp"
                                 android:layout_height="match_parent"
-                                android:layout_marginEnd="5dp"
+                                android:layout_marginEnd="3dp"
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_actuator_off"
                                 android:gravity="center_vertical"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp">
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp">
 
                                 <TextView
                                     android:id="@+id/tvLabelHeater"
@@ -830,12 +854,12 @@
                                 android:id="@+id/actuatorMixer"
                                 android:layout_width="0dp"
                                 android:layout_height="match_parent"
-                                android:layout_marginEnd="5dp"
+                                android:layout_marginEnd="3dp"
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_actuator_off"
                                 android:gravity="center_vertical"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp">
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp">
 
                                 <TextView
                                     android:id="@+id/tvLabelMixer"
@@ -866,8 +890,8 @@
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_actuator_off"
                                 android:gravity="center_vertical"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp">
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp">
 
                                 <TextView
                                     android:id="@+id/tvLabelWarmer"
@@ -903,12 +927,12 @@
                                 android:id="@+id/actuatorFan"
                                 android:layout_width="0dp"
                                 android:layout_height="match_parent"
-                                android:layout_marginEnd="5dp"
+                                android:layout_marginEnd="3dp"
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_actuator_off"
                                 android:gravity="center_vertical"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp">
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp">
 
                                 <TextView
                                     android:id="@+id/tvLabelFan"
@@ -936,12 +960,12 @@
                                 android:id="@+id/actuatorBuzzer"
                                 android:layout_width="0dp"
                                 android:layout_height="match_parent"
-                                android:layout_marginEnd="5dp"
+                                android:layout_marginEnd="3dp"
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_actuator_off"
                                 android:gravity="center_vertical"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp">
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp">
 
                                 <TextView
                                     android:id="@+id/tvLabelBuzzer"
@@ -972,8 +996,8 @@
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_actuator_off"
                                 android:gravity="center_vertical"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp">
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp">
 
                                 <TextView
                                     android:id="@+id/tvLabelAlarm"
@@ -1003,6 +1027,7 @@
 
             <!-- RIGHT PANEL: Safety Check & Controls -->
             <LinearLayout
+                android:id="@+id/safetyControlsPanel"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1.0"
@@ -1036,8 +1061,10 @@
 
                 <!-- Inner Content Container -->
                 <LinearLayout
+                    android:id="@+id/safetyControlsContent"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
                     android:orientation="vertical"
                     android:padding="14dp">
 
@@ -1059,7 +1086,7 @@
                             android:textSize="12.5sp" />
 
                         <!-- Check 1: Door Closed -->
-                        <LinearLayout
+<LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="0dp"
                             android:layout_marginBottom="7dp"
@@ -1603,6 +1630,7 @@
 
             <!-- Left: 8 STEP BAKING PROCESS TABLE -->
             <LinearLayout
+                android:id="@+id/processTablePanel"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_marginEnd="14dp"
@@ -1635,17 +1663,21 @@
 
                 <!-- Table Header -->
                 <LinearLayout
+                    android:id="@+id/stepLogicTableHeader"
                     android:layout_width="match_parent"
                     android:layout_height="32dp"
                     android:background="#F5F5F5"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp">
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp">
 
                     <TextView
+                        android:id="@+id/tvTableHeaderNumber"
                         android:layout_width="45dp"
                         android:layout_height="wrap_content"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
                         android:fontFamily="sans-serif"
                         android:text="Step"
                         android:textColor="@color/text_subtle"
@@ -1653,8 +1685,11 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="90dp"
+                        android:id="@+id/tvTableHeaderName"
+                        android:layout_width="130dp"
                         android:layout_height="wrap_content"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
                         android:fontFamily="sans-serif"
                         android:text="Step Name"
                         android:textColor="@color/text_subtle"
@@ -1662,8 +1697,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvTableHeaderCondition"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
                         android:layout_weight="1"
                         android:fontFamily="sans-serif"
                         android:text="Transition Condition"
@@ -1672,8 +1710,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvTableHeaderEquipment"
                         android:layout_width="120dp"
                         android:layout_height="wrap_content"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
                         android:fontFamily="sans-serif"
                         android:text="Active Equipment"
                         android:textColor="@color/text_subtle"
@@ -1687,8 +1728,10 @@
                     android:background="@color/console_border" />
 
                 <ScrollView
+                    android:id="@+id/stepLogicTableScroll"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
                     android:fillViewport="true">
 
                     <LinearLayout
@@ -1696,12 +1739,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="10dp" />
+                        android:padding="7dp" />
                 </ScrollView>
             </LinearLayout>
 
             <!-- Right: SAFETY AND SYSTEM RULES -->
             <LinearLayout
+                android:id="@+id/safetyRulesPanel"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1.0"
@@ -1732,11 +1776,14 @@
                     android:background="@color/console_border" />
 
                 <ScrollView
+                    android:id="@+id/safetyRulesScroll"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
                     android:fillViewport="true">
 
                     <TextView
+                        android:id="@+id/tvSafetyRulesText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"

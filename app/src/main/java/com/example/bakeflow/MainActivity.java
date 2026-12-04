@@ -7,7 +7,9 @@ import android.text.Html;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,6 +29,8 @@ public class MainActivity extends AppCompatActivity implements BakingController.
 
     private ActivityMainBinding binding;
     private BakingController controller;
+    private ScrollView consoleScrollContainer;
+    private ScrollView stepLogicScrollContainer;
 
     private CountDownTimer stageTimer;
     private long secondsRemaining = 0;
@@ -34,6 +38,7 @@ public class MainActivity extends AppCompatActivity implements BakingController.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        lockOrientationForDeviceType();
         WindowCompat.enableEdgeToEdge(getWindow());
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -50,7 +55,169 @@ public class MainActivity extends AppCompatActivity implements BakingController.
         setupClickListeners();
         setupDoorOpenProcedureText();
         setupStepLogicTable();
+        applyAdaptiveTextScale(binding.getRoot());
+        setupPortraitLayoutIfNeeded();
+        setupLandscapeFooterIfNeeded();
         updateUiForState(controller.getState(), controller.getOutputs());
+    }
+
+    private void lockOrientationForDeviceType() {
+        int smallestWidthDp = getResources().getConfiguration().smallestScreenWidthDp;
+        setRequestedOrientation(smallestWidthDp >= 600
+                ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
+    /**
+     * Scales UI text with the available tablet/window width while keeping
+     * Android's user-selected font scale and clamping changes to a usable range.
+     * The 800dp reference matches the original console layout's intended width.
+     */
+    private void applyAdaptiveTextScale(View view) {
+        float widthScale = getResources().getConfiguration().screenWidthDp / 700f;
+        float adaptiveScale = Math.max(0.9f, Math.min(1.55f, widthScale));
+        applyAdaptiveTextScaleRecursively(view, adaptiveScale);
+    }
+
+    private void applyAdaptiveTextScaleRecursively(View view, float scale) {
+        if (view instanceof TextView) {
+            TextView textView = (TextView) view;
+            float scaledDensity = getResources().getDisplayMetrics().density
+                    * getResources().getConfiguration().fontScale;
+            float currentSp = textView.getTextSize() / scaledDensity;
+            boolean portrait = getResources().getConfiguration().orientation
+                    == android.content.res.Configuration.ORIENTATION_PORTRAIT;
+            boolean bold = textView.getTypeface() != null && textView.getTypeface().isBold();
+            float textScale = portrait && bold ? Math.min(1f, scale * 1.1f) : scale;
+            textView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, currentSp * textScale);
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                applyAdaptiveTextScaleRecursively(group.getChildAt(i), scale);
+            }
+        }
+    }
+
+    private void setupPortraitLayoutIfNeeded() {
+        if (getResources().getConfiguration().orientation != android.content.res.Configuration.ORIENTATION_PORTRAIT) {
+            return;
+        }
+
+        binding.tvDoorSensorValue.setTextSize(20);
+        binding.tvSafetyRulesText.setTypeface(android.graphics.Typeface.create(
+                binding.tvSafetyRulesText.getTypeface(), android.graphics.Typeface.BOLD));
+        binding.headerBanner.setPadding(dp(12), dp(6), dp(12), dp(6));
+        binding.tvHeaderTitle.setTextSize(16);
+        binding.tvHeaderSubtitle.setTextSize(8);
+        binding.tvHeaderSubtitle.setMaxLines(2);
+        binding.containerBakingMode.setPadding(dp(10), dp(5), dp(10), dp(5));
+
+        ViewGroup middle = binding.layoutMainMiddle;
+        middle.removeView(binding.layoutConsoleTab);
+        consoleScrollContainer = new ScrollView(this);
+        ScrollView consoleScroll = consoleScrollContainer;
+        consoleScroll.setFillViewport(false);
+        consoleScroll.setClipToPadding(false);
+        consoleScroll.setVerticalScrollBarEnabled(false);
+        middle.addView(consoleScroll, 0, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        consoleScroll.addView(binding.layoutConsoleTab, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        binding.layoutConsoleTab.setOrientation(LinearLayout.VERTICAL);
+        binding.layoutConsoleTab.setLayoutParams(new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        binding.statusMonitorPanel.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(420)));
+        binding.statusMonitorContent.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        binding.safetyControlsPanel.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(500)));
+        binding.safetyControlsContent.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        binding.stepCardsRow.setLayoutParams(new HorizontalScrollView.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        ViewGroup.MarginLayoutParams middleParams = (ViewGroup.MarginLayoutParams) binding.layoutMainMiddle.getLayoutParams();
+        middleParams.setMargins(dp(12), middleParams.topMargin, dp(12), middleParams.bottomMargin);
+        binding.layoutMainMiddle.setLayoutParams(middleParams);
+
+        middle.removeView(binding.layoutStepLogicTab);
+        stepLogicScrollContainer = new ScrollView(this);
+        ScrollView logicScroll = stepLogicScrollContainer;
+        logicScroll.setVisibility(View.GONE);
+        logicScroll.setFillViewport(false);
+        logicScroll.setClipToPadding(false);
+        logicScroll.setVerticalScrollBarEnabled(false);
+        middle.addView(logicScroll, 1, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        logicScroll.addView(binding.layoutStepLogicTab, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        binding.layoutStepLogicTab.setOrientation(LinearLayout.VERTICAL);
+        binding.layoutStepLogicTab.setLayoutParams(new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams processParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(560));
+        processParams.bottomMargin = dp(12);
+        binding.processTablePanel.setLayoutParams(processParams);
+        binding.safetyRulesPanel.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(380)));
+        binding.safetyRulesScroll.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        View[] cards = {binding.cardStep1, binding.cardStep2, binding.cardStep3, binding.cardStep4,
+                binding.cardStep5, binding.cardStep6, binding.cardStep7, binding.cardStep8};
+        for (View card : cards) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(128),
+                    ViewGroup.LayoutParams.MATCH_PARENT);
+            params.setMarginEnd(dp(5));
+            card.setLayoutParams(params);
+        }
+    }
+
+    private void setupLandscapeFooterIfNeeded() {
+        if (getResources().getConfiguration().orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE) {
+            return;
+        }
+
+        ViewGroup.LayoutParams rowParams = binding.stepsScrollView.getLayoutParams();
+        rowParams.height = dp(64);
+        binding.stepsScrollView.setLayoutParams(rowParams);
+
+        binding.cardBakingSteps.setPadding(
+                binding.cardBakingSteps.getPaddingLeft(),
+                binding.cardBakingSteps.getPaddingTop(),
+                binding.cardBakingSteps.getPaddingRight(),
+                dp(18));
+
+        View[] cards = {binding.cardStep1, binding.cardStep2, binding.cardStep3, binding.cardStep4,
+                binding.cardStep5, binding.cardStep6, binding.cardStep7, binding.cardStep8};
+        for (View card : cards) {
+            card.setPadding(card.getPaddingLeft(), card.getPaddingTop(), card.getPaddingRight(), dp(10));
+        }
+    }
+
+    private void scrollActiveStepIntoView(int activeStepNum) {
+        if (getResources().getConfiguration().orientation != android.content.res.Configuration.ORIENTATION_PORTRAIT) {
+            return;
+        }
+        HorizontalScrollView scroll = binding.stepsScrollView;
+        View activeCard = new View[]{binding.cardStep1, binding.cardStep2, binding.cardStep3, binding.cardStep4,
+                binding.cardStep5, binding.cardStep6, binding.cardStep7, binding.cardStep8}[activeStepNum - 1];
+        scroll.post(() -> {
+            int maxScroll = Math.max(0, binding.stepCardsRow.getWidth() - scroll.getWidth());
+            int target;
+            if (activeStepNum == 1) {
+                target = 0;
+            } else if (activeStepNum == 8) {
+                target = maxScroll;
+            } else {
+                target = activeCard.getLeft() + activeCard.getWidth() / 2 - scroll.getWidth() / 2;
+                target = Math.max(0, Math.min(maxScroll, target));
+            }
+            scroll.smoothScrollTo(target, 0);
+        });
     }
 
     private void setupClickListeners() {
@@ -144,6 +311,8 @@ public class MainActivity extends AppCompatActivity implements BakingController.
 
         binding.layoutConsoleTab.setVisibility(View.VISIBLE);
         binding.layoutStepLogicTab.setVisibility(View.GONE);
+        if (consoleScrollContainer != null) consoleScrollContainer.setVisibility(View.VISIBLE);
+        if (stepLogicScrollContainer != null) stepLogicScrollContainer.setVisibility(View.GONE);
     }
 
     private void showStepLogicTab() {
@@ -157,6 +326,8 @@ public class MainActivity extends AppCompatActivity implements BakingController.
 
         binding.layoutConsoleTab.setVisibility(View.GONE);
         binding.layoutStepLogicTab.setVisibility(View.VISIBLE);
+        if (consoleScrollContainer != null) consoleScrollContainer.setVisibility(View.GONE);
+        if (stepLogicScrollContainer != null) stepLogicScrollContainer.setVisibility(View.VISIBLE);
     }
 
     @Override
@@ -165,7 +336,14 @@ public class MainActivity extends AppCompatActivity implements BakingController.
             if (step.ignored()) {
                 Toast.makeText(this, "Input " + step.input().label() + " ignored in " + step.from().label() + " (self-loop)", Toast.LENGTH_SHORT).show();
             }
+            boolean stepChanged = stepIndexFor(step.from()) != stepIndexFor(step.to());
             updateUiForState(step.to(), step.outputs());
+            if (stepChanged
+                    && getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
+                    && consoleScrollContainer != null
+                    && consoleScrollContainer.getVisibility() == View.VISIBLE) {
+                consoleScrollContainer.post(() -> consoleScrollContainer.smoothScrollTo(0, 0));
+            }
         });
     }
 
@@ -387,6 +565,17 @@ public class MainActivity extends AppCompatActivity implements BakingController.
                 "Operator presses STOP (stop)"
         };
 
+        boolean portrait = getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT;
+        if (portrait) {
+            binding.stepLogicTableHeader.setPadding(dp(15), 0, dp(15), 0);
+            binding.tvTableHeaderNumber.setText("#");
+            binding.tvTableHeaderNumber.setLayoutParams(new LinearLayout.LayoutParams(dp(24), ViewGroup.LayoutParams.WRAP_CONTENT));
+            binding.tvTableHeaderName.setText("Step");
+            binding.tvTableHeaderName.setLayoutParams(new LinearLayout.LayoutParams(dp(62), ViewGroup.LayoutParams.WRAP_CONTENT));
+            binding.tvTableHeaderEquipment.setText("Equip.");
+            binding.tvTableHeaderEquipment.setLayoutParams(new LinearLayout.LayoutParams(dp(64), ViewGroup.LayoutParams.WRAP_CONTENT));
+            binding.tvTableHeaderCondition.setTextSize(10);
+        }
         LinearLayout rows = binding.stepLogicRows;
         rows.removeAllViews();
         for (int i = 0; i < names.length; i++) {
@@ -396,15 +585,23 @@ public class MainActivity extends AppCompatActivity implements BakingController.
             row.setMinimumHeight(dp(48));
             row.setPadding(dp(8), dp(6), dp(8), dp(6));
 
-            TextView number = tableCell(String.valueOf(i + 1), 45, false);
-            TextView name = tableCell(names[i], 90, true);
+            TextView number = tableCell(String.valueOf(i + 1), portrait ? 24 : 45, false);
+            TextView name = tableCell(names[i], portrait ? 0 : 90, true);
             TextView condition = tableCell(transitions[i], 0, false);
             condition.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            TextView equipment = tableCell("OFF", 120, false);
+            TextView equipment = tableCell("OFF", portrait ? 64 : 120, false);
+            if (portrait) {
+                condition.setTextSize(10);
+                equipment.setTextSize(10);
+                row.setMinimumHeight(dp(58));
+            }
 
             LinearLayout nameCell = new LinearLayout(this);
             nameCell.setGravity(Gravity.CENTER_VERTICAL);
-            nameCell.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            nameCell.setOrientation(portrait ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+            nameCell.addView(name, portrait
+                    ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                    : new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView now = new TextView(this);
             now.setText("NOW");
             now.setTextColor(Color.WHITE);
@@ -417,7 +614,7 @@ public class MainActivity extends AppCompatActivity implements BakingController.
             nameCell.addView(now);
 
             row.addView(number);
-            row.addView(nameCell, new LinearLayout.LayoutParams(dp(90), ViewGroup.LayoutParams.WRAP_CONTENT));
+            row.addView(nameCell, new LinearLayout.LayoutParams(dp(portrait ? 62 : 130), ViewGroup.LayoutParams.WRAP_CONTENT));
             row.addView(condition);
             row.addView(equipment);
             row.setTag(new View[]{row, number, name, condition, equipment, now});
@@ -625,6 +822,7 @@ public class MainActivity extends AppCompatActivity implements BakingController.
                 statuses[i].setTextColor(ContextCompat.getColor(this, R.color.text_subtle));
             }
         }
+        scrollActiveStepIntoView(activeStepNum);
     }
 
     private void startStageCountdown(long durationSeconds) {
